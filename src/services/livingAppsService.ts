@@ -1,6 +1,6 @@
 // AUTOMATICALLY GENERATED SERVICE
 import { APP_IDS } from '@/types/app';
-import type { Quellen, Kategorien, Exzerpte } from '@/types/app';
+import type { Kategorien, Quellen, Exzerpte, SchnelleQuellenerfassung } from '@/types/app';
 
 // Base Configuration
 const API_BASE_URL = 'https://my.living-apps.de/rest';
@@ -31,27 +31,6 @@ async function callApi(method: string, endpoint: string, data?: any) {
 }
 
 export class LivingAppsService {
-  // --- QUELLEN ---
-  static async getQuellen(): Promise<Quellen[]> {
-    const data = await callApi('GET', `/apps/${APP_IDS.QUELLEN}/records`);
-    return Object.entries(data).map(([id, rec]: [string, any]) => ({
-      record_id: id, ...rec
-    }));
-  }
-  static async getQuellenEntry(id: string): Promise<Quellen | undefined> {
-    const data = await callApi('GET', `/apps/${APP_IDS.QUELLEN}/records/${id}`);
-    return { record_id: data.id, ...data };
-  }
-  static async createQuellenEntry(fields: Quellen['fields']) {
-    return callApi('POST', `/apps/${APP_IDS.QUELLEN}/records`, { fields });
-  }
-  static async updateQuellenEntry(id: string, fields: Partial<Quellen['fields']>) {
-    return callApi('PATCH', `/apps/${APP_IDS.QUELLEN}/records/${id}`, { fields });
-  }
-  static async deleteQuellenEntry(id: string) {
-    return callApi('DELETE', `/apps/${APP_IDS.QUELLEN}/records/${id}`);
-  }
-
   // --- KATEGORIEN ---
   static async getKategorien(): Promise<Kategorien[]> {
     const data = await callApi('GET', `/apps/${APP_IDS.KATEGORIEN}/records`);
@@ -73,6 +52,27 @@ export class LivingAppsService {
     return callApi('DELETE', `/apps/${APP_IDS.KATEGORIEN}/records/${id}`);
   }
 
+  // --- QUELLEN ---
+  static async getQuellen(): Promise<Quellen[]> {
+    const data = await callApi('GET', `/apps/${APP_IDS.QUELLEN}/records`);
+    return Object.entries(data).map(([id, rec]: [string, any]) => ({
+      record_id: id, ...rec
+    }));
+  }
+  static async getQuellenEntry(id: string): Promise<Quellen | undefined> {
+    const data = await callApi('GET', `/apps/${APP_IDS.QUELLEN}/records/${id}`);
+    return { record_id: data.id, ...data };
+  }
+  static async createQuellenEntry(fields: Quellen['fields']) {
+    return callApi('POST', `/apps/${APP_IDS.QUELLEN}/records`, { fields });
+  }
+  static async updateQuellenEntry(id: string, fields: Partial<Quellen['fields']>) {
+    return callApi('PATCH', `/apps/${APP_IDS.QUELLEN}/records/${id}`, { fields });
+  }
+  static async deleteQuellenEntry(id: string) {
+    return callApi('DELETE', `/apps/${APP_IDS.QUELLEN}/records/${id}`);
+  }
+
   // --- EXZERPTE ---
   static async getExzerpte(): Promise<Exzerpte[]> {
     const data = await callApi('GET', `/apps/${APP_IDS.EXZERPTE}/records`);
@@ -92,6 +92,27 @@ export class LivingAppsService {
   }
   static async deleteExzerpteEntry(id: string) {
     return callApi('DELETE', `/apps/${APP_IDS.EXZERPTE}/records/${id}`);
+  }
+
+  // --- SCHNELLE_QUELLENERFASSUNG ---
+  static async getSchnelleQuellenerfassung(): Promise<SchnelleQuellenerfassung[]> {
+    const data = await callApi('GET', `/apps/${APP_IDS.SCHNELLE_QUELLENERFASSUNG}/records`);
+    return Object.entries(data).map(([id, rec]: [string, any]) => ({
+      record_id: id, ...rec
+    }));
+  }
+  static async getSchnelleQuellenerfassungEntry(id: string): Promise<SchnelleQuellenerfassung | undefined> {
+    const data = await callApi('GET', `/apps/${APP_IDS.SCHNELLE_QUELLENERFASSUNG}/records/${id}`);
+    return { record_id: data.id, ...data };
+  }
+  static async createSchnelleQuellenerfassungEntry(fields: SchnelleQuellenerfassung['fields']) {
+    return callApi('POST', `/apps/${APP_IDS.SCHNELLE_QUELLENERFASSUNG}/records`, { fields });
+  }
+  static async updateSchnelleQuellenerfassungEntry(id: string, fields: Partial<SchnelleQuellenerfassung['fields']>) {
+    return callApi('PATCH', `/apps/${APP_IDS.SCHNELLE_QUELLENERFASSUNG}/records/${id}`, { fields });
+  }
+  static async deleteSchnelleQuellenerfassungEntry(id: string) {
+    return callApi('DELETE', `/apps/${APP_IDS.SCHNELLE_QUELLENERFASSUNG}/records/${id}`);
   }
 
 }
